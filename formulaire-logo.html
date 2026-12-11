@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demande de logo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --violet: #4A2C9B;
+    --violet-fonce: #2E1A66;
+    --violet-clair: #F4F1FB;
+    --fluo: #B8FF2C;
+    --texte: #1F1736;
+    --gris: #6B6585;
+    --bordure: #D9D3EA;
+    --erreur: #C62828;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--texte);
+    background: var(--violet-clair);
+    line-height: 1.55;
+  }
+  .page { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: 1fr; min-height: 100vh; }
+  .intro {
+    background: var(--violet);
+    color: #fff;
+    padding: 40px 24px 36px;
+  }
+  .intro h1 { margin: 0 0 14px; font-size: clamp(1.9rem, 6vw, 2.8rem); line-height: 1.1; font-weight: 800; }
+  .intro h1 span { color: var(--fluo); }
+  .logo { margin-bottom: 28px; }
+  .logo img { display: block; max-width: 200px; max-height: 110px; width: auto; height: auto; }
+  .logo.vide img { display: none; }
+  .logo.vide::after {
+    content: "Votre logo ici";
+    display: inline-block;
+    padding: 18px 28px;
+    border: 2px dashed var(--fluo);
+    border-radius: 8px;
+    color: var(--fluo);
+    font-weight: 700;
+  }
+  .intro p { margin: 0 0 10px; max-width: 34ch; color: #E6DFFA; }
+  .intro .delai { margin-top: 22px; font-weight: 700; color: var(--fluo); }
+  form { background: #fff; padding: 32px 24px 40px; }
+  fieldset { border: 0; margin: 0 0 28px; padding: 0; }
+  legend { font-weight: 800; font-size: 1.1rem; color: var(--violet); padding: 0; margin-bottom: 14px; }
+  .champ { margin-bottom: 18px; }
+  label, .etiquette { display: block; font-weight: 700; font-size: .95rem; margin-bottom: 6px; }
+  .aide { font-weight: 400; color: var(--gris); font-size: .85rem; }
+  input[type=text], input[type=email], input[type=tel], select, textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 1rem; /* 16px minimum : évite le zoom automatique sur iPhone */
+    padding: 13px 14px;
+    border: 1.5px solid var(--bordure);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--texte);
+  }
+  textarea { min-height: 130px; resize: vertical; }
+  input:focus, select:focus, textarea:focus, button:focus-visible, .choix input:focus-visible + span {
+    outline: 3px solid var(--fluo);
+    outline-offset: 1px;
+    border-color: var(--violet);
+  }
+  .invalide { border-color: var(--erreur) !important; }
+  .message-erreur { color: var(--erreur); font-size: .85rem; margin-top: 5px; display: none; }
+  .champ.a-erreur .message-erreur { display: block; }
+  .choix-groupe { display: flex; flex-wrap: wrap; gap: 10px; }
+  .choix { position: relative; }
+  .choix input { position: absolute; opacity: 0; }
+  .choix span {
+    display: inline-block;
+    padding: 10px 16px;
+    border: 1.5px solid var(--bordure);
+    border-radius: 999px;
+    font-weight: 500;
+    cursor: pointer;
+    user-select: none;
+  }
+  .choix input:checked + span { background: var(--violet); border-color: var(--violet); color: #fff; font-weight: 700; }
+  .deux { display: grid; grid-template-columns: 1fr; gap: 0; }
+  .actions { display: grid; gap: 12px; margin-top: 8px; }
+  button {
+    font: inherit;
+    font-weight: 800;
+    font-size: 1.05rem;
+    padding: 16px 20px;
+    border-radius: 10px;
+    border: 2px solid var(--violet);
+    cursor: pointer;
+    min-height: 52px;
+  }
+  .principal { background: var(--fluo); color: var(--violet-fonce); border-color: var(--fluo); }
+  .principal:hover { background: #A6F00F; border-color: #A6F00F; }
+  .secondaire { background: #fff; color: var(--violet); }
+  .secondaire:hover { background: var(--violet-clair); }
+  .note { font-size: .85rem; color: var(--gris); margin-top: 14px; }
+  .confirmation {
+    display: none;
+    background: var(--violet-clair);
+    border-left: 6px solid var(--fluo);
+    padding: 14px 16px;
+    border-radius: 6px;
+    margin-top: 18px;
+    font-weight: 500;
+  }
+  .confirmation.visible { display: block; }
+  @media (min-width: 820px) {
+    .page { grid-template-columns: 5fr 7fr; }
+    .intro { padding: 64px 40px; position: sticky; top: 0; height: 100vh; }
+    form { padding: 56px 48px; }
+    .deux { grid-template-columns: 1fr 1fr; gap: 18px; }
+    .actions { grid-template-columns: 1fr 1fr; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    button { transition: background .15s ease; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header class="intro">
+    <div class="logo"><img src="data:image/png;base64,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" alt="Logo" onerror="this.parentNode.classList.add('vide')"></div>
+    <h1>Votre logo, <span>sur mesure</span>.</h1>
+    <p>Décrivez votre projet en quelques minutes. Je reviens vers vous avec une proposition claire et un devis.</p>
+    <p class="delai">Réponse sous 24 à 48 heures.</p>
+  </header>
+
+  <form id="formulaire" novalidate>
+
+    <fieldset>
+      <legend>Vos coordonnées</legend>
+      <div class="deux">
+        <div class="champ">
+          <label for="nom">Nom et prénom</label>
+          <input type="text" id="nom" name="nom" autocomplete="name" required>
+          <div class="message-erreur">Indiquez votre nom.</div>
+        </div>
+        <div class="champ">
+          <label for="telephone">Téléphone / WhatsApp</label>
+          <input type="tel" id="telephone" name="telephone" autocomplete="tel" inputmode="tel" required>
+          <div class="message-erreur">Indiquez un numéro valide (8 chiffres minimum).</div>
+        </div>
+      </div>
+      <div class="champ">
+        <label for="email">Adresse email <span class="aide">(facultatif)</span></label>
+        <input type="email" id="email" name="email" autocomplete="email">
+        <div class="message-erreur">Cette adresse email n’est pas valide.</div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Votre projet</legend>
+      <div class="champ">
+        <label for="entreprise">Nom de l’entreprise ou du projet</label>
+        <input type="text" id="entreprise" name="entreprise" required>
+        <div class="message-erreur">Indiquez le nom à mettre dans le logo.</div>
+      </div>
+      <div class="champ">
+        <label for="secteur">Secteur d’activité</label>
+        <select id="secteur" name="secteur" required>
+          <option value="">Choisir…</option>
+          <option>Commerce / Boutique</option>
+          <option>Restauration</option>
+          <option>Éducation / Formation</option>
+          <option>Santé / Bien-être</option>
+          <option>ONG / Association</option>
+          <option>Mode / Beauté</option>
+          <option>Technologie</option>
+          <option>Autre</option>
+        </select>
+        <div class="message-erreur">Choisissez un secteur.</div>
+      </div>
+      <div class="champ">
+        <span class="etiquette">Style souhaité <span class="aide">(plusieurs choix possibles)</span></span>
+        <div class="choix-groupe">
+          <label class="choix"><input type="checkbox" name="style" value="Moderne"><span>Moderne</span></label>
+          <label class="choix"><input type="checkbox" name="style" value="Minimaliste"><span>Minimaliste</span></label>
+          <label class="choix"><input type="checkbox" name="style" value="Élégant"><span>Élégant</span></label>
+          <label class="choix"><input type="checkbox" name="style" value="Dynamique"><span>Dynamique</span></label>
+          <label class="choix"><input type="checkbox" name="style" value="Traditionnel"><span>Traditionnel</span></label>
+        </div>
+      </div>
+      <div class="champ">
+        <label for="couleurs">Couleurs souhaitées <span class="aide">(facultatif)</span></label>
+        <input type="text" id="couleurs" name="couleurs" placeholder="Exemple : vert et jaune">
+      </div>
+      <div class="champ">
+        <label for="description">Décrivez votre projet</label>
+        <textarea id="description" name="description" placeholder="Ce que fait votre activité, votre public, ce que le logo doit transmettre…" required></textarea>
+        <div class="message-erreur">Écrivez quelques lignes sur votre projet.</div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Budget et délai</legend>
+      <div class="deux">
+        <div class="champ">
+          <label for="budget">Budget prévu</label>
+          <select id="budget" name="budget" required>
+            <option value="">Choisir…</option>
+            <option>Moins de 30 000 FCFA</option>
+            <option>30 000 à 60 000 FCFA</option>
+            <option>60 000 à 100 000 FCFA</option>
+            <option>Plus de 100 000 FCFA</option>
+            <option>Je ne sais pas encore</option>
+          </select>
+          <div class="message-erreur">Choisissez une fourchette de budget.</div>
+        </div>
+        <div class="champ">
+          <label for="delai">Délai souhaité</label>
+          <select id="delai" name="delai" required>
+            <option value="">Choisir…</option>
+            <option>Urgent (moins d’une semaine)</option>
+            <option>1 à 2 semaines</option>
+            <option>Plus de 2 semaines</option>
+          </select>
+          <div class="message-erreur">Choisissez un délai.</div>
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="actions">
+      <button type="button" class="principal" id="btn-whatsapp">Envoyer par WhatsApp</button>
+      <button type="button" class="secondaire" id="btn-email">Envoyer par email</button>
+    </div>
+    <p class="note">Votre demande s’ouvre dans WhatsApp ou votre messagerie, prête à être envoyée.</p>
+    <div class="confirmation" id="confirmation" role="status">Merci ! Votre message est prêt : il ne reste qu’à l’envoyer.</div>
+
+  </form>
+</main>
+
+<script>
+  // === À MODIFIER : tes coordonnées ===
+  var LIEN_WHATSAPP   = "https://wa.me/qr/RUTBRDWGTSPTP1"; // ton lien WhatsApp
+  var NUMERO_WHATSAPP = ""; // facultatif : indicatif + numéro (ex. 2290197123456) pour pré-remplir le message
+  var ADRESSE_EMAIL   = "ton.email@exemple.com";
+  // ====================================
+
+  var form = document.getElementById("formulaire");
+
+  function valeur(id) { return document.getElementById(id).value.trim(); }
+
+  function marquer(id, ok) {
+    var el = document.getElementById(id);
+    el.classList.toggle("invalide", !ok);
+    el.closest(".champ").classList.toggle("a-erreur", !ok);
+    return ok;
+  }
+
+  function valider() {
+    var ok = true;
+    ok = marquer("nom", valeur("nom").length > 1) && ok;
+    ok = marquer("telephone", valeur("telephone").replace(/\D/g, "").length >= 8) && ok;
+    var mail = valeur("email");
+    ok = marquer("email", mail === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) && ok;
+    ok = marquer("entreprise", valeur("entreprise").length > 0) && ok;
+    ok = marquer("secteur", valeur("secteur") !== "") && ok;
+    ok = marquer("description", valeur("description").length > 9) && ok;
+    ok = marquer("budget", valeur("budget") !== "") && ok;
+    ok = marquer("delai", valeur("delai") !== "") && ok;
+    if (!ok) {
+      var premier = form.querySelector(".a-erreur");
+      if (premier) premier.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    return ok;
+  }
+
+  function construireMessage() {
+    var styles = Array.prototype.map.call(
+      form.querySelectorAll('input[name="style"]:checked'), function (c) { return c.value; }
+    ).join(", ");
+    return [
+      "Bonjour, je souhaite faire créer un logo.",
+      "",
+      "Nom : " + valeur("nom"),
+      "Téléphone : " + valeur("telephone"),
+      valeur("email") ? "Email : " + valeur("email") : "",
+      "Entreprise / projet : " + valeur("entreprise"),
+      "Secteur : " + valeur("secteur"),
+      "Style : " + (styles || "Non précisé"),
+      "Couleurs : " + (valeur("couleurs") || "Non précisé"),
+      "Budget : " + valeur("budget"),
+      "Délai : " + valeur("delai"),
+      "",
+      "Description du projet :",
+      valeur("description")
+    ].filter(function (l, i, t) { return l !== "" || t[i - 1] !== ""; }).join("\n");
+  }
+
+  function confirmer() { document.getElementById("confirmation").classList.add("visible"); }
+
+  document.getElementById("btn-whatsapp").addEventListener("click", function () {
+    if (!valider()) return;
+    var message = construireMessage();
+    var zone = document.getElementById("confirmation");
+    if (NUMERO_WHATSAPP) {
+      // Avec un numéro, le message s'écrit tout seul dans WhatsApp
+      window.open("https://wa.me/" + NUMERO_WHATSAPP + "?text=" + encodeURIComponent(message), "_blank");
+      zone.textContent = "Merci ! Votre message est prêt : il ne reste qu’à l’envoyer.";
+    } else {
+      // Avec le lien WhatsApp, on copie le message puis on ouvre la conversation
+      var copie = function () {
+        var t = document.createElement("textarea");
+        t.value = message; document.body.appendChild(t); t.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(t);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(message).catch(copie);
+      } else { copie(); }
+      window.open(LIEN_WHATSAPP, "_blank");
+      zone.textContent = "Votre demande est copiée. Dans WhatsApp, collez-la dans la conversation puis envoyez-la.";
+    }
+    confirmer();
+  });
+
+  document.getElementById("btn-email").addEventListener("click", function () {
+    if (!valider()) return;
+    var sujet = "Demande de logo - " + valeur("entreprise");
+    window.location.href = "mailto:" + ADRESSE_EMAIL + "?subject=" + encodeURIComponent(sujet) + "&body=" + encodeURIComponent(construireMessage());
+    confirmer();
+  });
+
+  // Efface l'erreur dès que la personne corrige un champ
+  form.addEventListener("input", function (e) {
+    if (e.target.classList.contains("invalide")) marquer(e.target.id, true);
+  });
+</script>
+</body>
+</html>
